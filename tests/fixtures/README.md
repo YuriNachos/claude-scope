@@ -9,6 +9,7 @@ This directory contains reusable test data fixtures for unit and integration tes
 Sample stdin data matching the `StdinData` interface from `src/types.ts`.
 
 **Schema:**
+
 ```typescript
 interface StdinData {
   session_id: string;
@@ -21,8 +22,9 @@ interface StdinData {
 ```
 
 **Usage Example:**
+
 ```typescript
-import sampleData from './fixtures/stdin-sample.json' with { type: 'json' };
+import sampleData from "./fixtures/stdin-sample.json" with { type: "json" };
 
 // Use in tests
 const mockStdinData: StdinData = sampleData;
@@ -33,6 +35,7 @@ const mockStdinData: StdinData = sampleData;
 Sample git branch data matching the return type of `IGit.branch()` from `src/providers/git-provider.ts`.
 
 **Schema:**
+
 ```typescript
 interface GitBranchData {
   current: string | null;
@@ -41,8 +44,9 @@ interface GitBranchData {
 ```
 
 **Usage Example:**
+
 ```typescript
-import gitData from './fixtures/git-data.json' with { type: 'json' };
+import gitData from "./fixtures/git-data.json" with { type: "json" };
 
 // Mock IGit.branch() return value
 vi.mocked(git.branch).mockResolvedValue(gitData);

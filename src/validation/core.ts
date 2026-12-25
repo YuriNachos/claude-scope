@@ -3,8 +3,7 @@
  * Follows functional programming patterns (Either/Result monad)
  */
 export type ValidationResult<T> =
-  | { success: true; data: T }
-  | { success: false; error: ValidationError };
+  { success: true; data: T } | { success: false; error: ValidationError };
 
 /**
  * Validation error with path information

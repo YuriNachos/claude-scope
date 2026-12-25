@@ -17,10 +17,4 @@ export interface CacheMetricsRenderData {
  * Display style for cache metrics widget
  */
 export type CacheMetricsStyle =
-  | "balanced"
-  | "compact"
-  | "playful"
-  | "verbose"
-  | "labeled"
-  | "indicator"
-  | "breakdown";
+  "balanced" | "compact" | "playful" | "verbose" | "labeled" | "indicator" | "breakdown";

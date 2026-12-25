@@ -89,4 +89,4 @@ export interface IWidget {
 
 // Re-export shared types for widget convenience
 // Widgets can import everything from core/types.js as their primary entry point
-export type { StdinData, RenderContext };
+export type { RenderContext, StdinData };
