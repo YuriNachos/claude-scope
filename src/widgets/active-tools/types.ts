@@ -20,10 +20,4 @@ export interface ActiveToolsRenderData {
  * Display style for active tools widget
  */
 export type ActiveToolsStyle =
-  | "balanced"
-  | "compact"
-  | "minimal"
-  | "playful"
-  | "verbose"
-  | "labeled"
-  | "indicator";
+  "balanced" | "compact" | "minimal" | "playful" | "verbose" | "labeled" | "indicator";

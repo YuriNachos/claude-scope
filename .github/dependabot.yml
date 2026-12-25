@@ -17,6 +17,17 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: "development"
+    # These majors dropped Node 18, which package.json still supports. Remove
+    # the entries together with the "18" cell in ci.yml.
+    ignore:
+      - dependency-name: "@inquirer/prompts"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "systeminformation"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "lint-staged"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # The actions ecosystem discovers .github/workflows itself from the root.
   - package-ecosystem: "github-actions"
