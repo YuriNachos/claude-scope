@@ -6,7 +6,7 @@
  * (metadata/config tests, not exec-glob-picked-up).
  */
 
-import { describe, it } from "node:test";
+import { describe, it, type TestContext } from "node:test";
 import { expect } from "chai";
 import { DEFAULT_THEME } from "../../../src/ui/theme/index.js";
 import type { ExecFileFn } from "../../../src/utils/exec.js";
@@ -66,9 +66,25 @@ describe("DockerWidget exec wiring", () => {
   });
 });
 
+/**
+ * Controllable Date.now()
+ *
+ * Node 18 is a supported engine and its mock.timers cannot fake Date, so the
+ * clock is replaced directly. The mock is undone when the test ends.
+ */
+function mockClock(t: TestContext) {
+  let now = 1_700_000_000_000;
+  t.mock.method(Date, "now", () => now);
+  return {
+    tick(ms: number) {
+      now += ms;
+    },
+  };
+}
+
 describe("DockerWidget unavailable-status cache", () => {
   it("should not re-invoke docker for 60000ms after an unavailable result", async (t) => {
-    t.mock.timers.enable({ apis: ["Date"] });
+    const clock = mockClock(t);
     const { fn, calls } = createMockExec(null);
     const widget = new DockerWidget(DEFAULT_THEME, fn);
 
@@ -76,25 +92,25 @@ describe("DockerWidget unavailable-status cache", () => {
     expect(calls.length).to.equal(1);
 
     // Just before the 60s TTL expires - still cached, no second spawn
-    t.mock.timers.tick(59999);
+    clock.tick(59999);
     await widget.render({ width: 80, timestamp: Date.now() });
     expect(calls.length).to.equal(1, "cache should still be valid at 59999ms");
 
     // Past the 60s TTL - cache expired, docker is queried again
-    t.mock.timers.tick(2);
+    clock.tick(2);
     await widget.render({ width: 80, timestamp: Date.now() });
     expect(calls.length).to.equal(2, "cache should have expired past 60000ms");
   });
 
   it("should render null (never through styleFn) while an unavailable status is cached", async (t) => {
-    t.mock.timers.enable({ apis: ["Date"] });
+    const clock = mockClock(t);
     const { fn } = createMockExec(null);
     const widget = new DockerWidget(DEFAULT_THEME, fn);
 
     const first = await widget.render({ width: 80, timestamp: Date.now() });
     expect(first).to.be.null;
 
-    t.mock.timers.tick(59999);
+    clock.tick(59999);
     const cached = await widget.render({ width: 80, timestamp: Date.now() });
     expect(cached).to.be.null;
   });

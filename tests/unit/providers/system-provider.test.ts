@@ -2,7 +2,7 @@
  * Unit tests for SystemProvider
  */
 
-import { existsSync, unlinkSync } from "node:fs";
+import { existsSync, readFileSync, unlinkSync } from "node:fs";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { expect } from "chai";
 
@@ -279,8 +279,7 @@ describe("SystemProvider", () => {
       }
 
       // Verify file structure
-      const fs = require("node:fs");
-      const content = fs.readFileSync(NETWORK_STATS_FILE, "utf-8");
+      const content = readFileSync(NETWORK_STATS_FILE, "utf-8");
       const data = JSON.parse(content);
 
       expect(data).to.have.property("stats");
