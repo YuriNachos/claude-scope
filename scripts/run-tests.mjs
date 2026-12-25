@@ -33,6 +33,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TESTS_DIR = "tests";
 const TEST_SUFFIX = ".test.ts";
 const DEFAULT_TIMEOUT_MS = 30000;
+const nodeMajor = Number(process.versions.node.split(".")[0]);
 
 /** Directory prefixes each subset selects from */
 const SUBSETS = {
@@ -161,7 +162,9 @@ function buildArgs(options, files) {
 
   // A test that leaves a handle open (a prompt reading stdin, a live server)
   // otherwise wedges the run after the reporter is already done.
-  if (nodeAccepts("--test-force-exit")) {
+  // Not on 20: there the process exits before the reporter has flushed, so a
+  // varying number of results goes missing while the run still reports success.
+  if (nodeMajor >= 22 && nodeAccepts("--test-force-exit")) {
     args.push("--test-force-exit");
   }
 

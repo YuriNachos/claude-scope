@@ -17,7 +17,7 @@ import type {
 } from "./schemas/stdin-schema.js";
 
 // Re-export for convenience
-export type { StdinData, ModelInfo, Workspace, OutputStyle, CostInfo, ContextWindow, ContextUsage };
+export type { ContextUsage, ContextWindow, CostInfo, ModelInfo, OutputStyle, StdinData, Workspace };
 
 /**
  * Rendering context passed to widgets
