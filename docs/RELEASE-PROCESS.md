@@ -36,15 +36,13 @@ The project uses GitHub Actions with two separate workflows:
 
 ### Steps
 1. Checkout
-2. Setup Node.js 20
-3. Cache npm
-4. Install dependencies
-5. Code Quality checks
-6. Run tests
-7. Build (prepack hook)
-8. Publish to npm
-9. Create GitHub Release
-10. Verify installation
+2. Setup Node.js 24
+3. Install dependencies
+4. Code Quality checks
+5. Build
+6. Run tests with coverage
+7. Publish to npm (trusted publishing, no token)
+8. Create GitHub Release
 
 ---
 
@@ -130,6 +128,18 @@ npm install -g claude-scope@latest
 
 **Package name**: `claude-scope`
 
+**Authentication**: [trusted publishing](https://docs.npmjs.com/trusted-publishers). npm trusts
+`release.yml` in this repository, so there is no token to store or renew. The trusted publisher is
+set once in the package settings on npmjs.com:
+
+| Field | Value |
+|-------|-------|
+| Publisher | GitHub Actions |
+| Organization or user | `YuriNachos` |
+| Repository | `claude-scope` |
+| Workflow filename | `release.yml` |
+| Allowed actions | `npm publish` |
+
 **Files included**:
 - `dist/claude-scope.cjs`
 - `README.md`
@@ -173,7 +183,7 @@ npm run check          # Run all checks
 ## Contributing
 
 ```bash
-git clone https://github.com/yuriichukhlib/claude-scope.git
+git clone https://github.com/YuriNachos/claude-scope.git
 cd claude-scope
 npm ci
 npm test
