@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # npm trusted publishing: the job proves its identity to npm with a short-lived
+  # OIDC token, so there is no NPM_TOKEN secret to leak or expire.
+  id-token: write
 
 jobs:
   release:
@@ -23,8 +26,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '20'
-          cache: 'npm'
+          # Trusted publishing needs Node 22.14+ and npm 11.5.1+; Node 24 ships both.
+          node-version: '24'
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
 
       # See ci.yml: postinstall writes a skill into the user's home directory.
@@ -39,15 +43,15 @@ jobs:
         run: npm run build
 
       # Runs the whole suite under c8, so a separate `npm test` step would only
-      # run all 1052 tests a second time. Thresholds come from .c8rc.json, and
+      # run every test a second time. Thresholds come from .c8rc.json, and
       # a release that misses them is not one to publish.
       - name: Run tests with coverage
         run: npm run test:coverage
 
+      # No token here on purpose: see the id-token permission above. The trusted
+      # publisher on npmjs.com names this file, so renaming it breaks publishing.
       - name: Publish to npm
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create Release
         uses: softprops/action-gh-release@v3

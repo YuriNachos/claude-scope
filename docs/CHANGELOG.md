@@ -2,6 +2,47 @@
 
 ## Version History
 
+### v1.2.0 (2026-12-26) - Faster, Safer, Cross-Platform
+
+**Performance:**
+- Transcripts are read from the end instead of whole: on a 338 MB session one render went from about 5.1 s to 1.2 s (#14, thanks @kennss)
+- Docker is queried once per refresh (#2, thanks @kirillDevPro)
+
+**New:**
+- A broken config no longer takes the status line down: invalid entries are dropped, an unreadable file is set aside and replaced, and the problem is reported in the status line (#4, thanks @kirillDevPro)
+- No runtime dependencies: everything is bundled, so `npx claude-scope` installs a single package
+
+**Fixes:**
+- Every external command (git, docker, system probes) has a timeout, so a hung one cannot freeze the status line (#2)
+- `npm install` works on Windows (#6)
+- Paths and token numbers render the same on every platform and locale (#3)
+- Replayed tool calls in a transcript no longer reset finished tools to "running" (#14)
+- `systeminformation` updated past its command injection advisories (#16)
+
+**Releases:**
+- Published through npm trusted publishing with provenance, without a stored token
+
+---
+
+### v1.1.0 (2026-02-03) - /scope Skill
+
+**New features:**
+- **/scope skill**: configure widgets from Claude Code in natural language; installed with the package
+
+---
+
+### v1.0.1 (2026-02-02) - Maintenance
+
+- Biome 2.3.13, coverage command fixed in CI
+
+---
+
+### v1.0.0 (2026-02-02) - First Stable Release
+
+- Coverage reporting in CI, documentation cleanup
+
+---
+
 ### v0.9.0 (2026-02-01) - Install Command & README Redesign
 
 **New features:**
@@ -43,9 +84,7 @@
 
 ---
 
-### v0.8.16 (2026-01-12) - Current Stable
-
-**Latest version**: v0.8.16
+### v0.8.16 (2026-01-12)
 
 **Recent commits:**
 - **AI-CONFIG-GUIDE.md**: Added comprehensive AI configuration guide in project root
